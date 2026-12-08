@@ -1,0 +1,23 @@
+baseURL = 'https://ronmillikan-ssrat.github.io/'
+locale = 'en-us'
+title = 'Ron Millikan'
+theme = 'PaperMod'
+
+[params]
+  [params.homeInfoParams]
+    Title = "Ron Millikan"
+    Content = "Geophysicist and ML infrastructure engineer."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/RonMillikan-ssrat"
+
+[menu]
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 10
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 20

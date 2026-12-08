@@ -1,0 +1,15 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $width := .Get "width" | default 800 -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- $img := .Resize (printf "%vx webp q80" $width) -}}
+  <figure>
+    <a href="{{ .RelPermalink }}">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+           alt="{{ $alt }}" loading="lazy">
+    </a>
+    {{- with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+{{- else -}}
+  {{- errorf "img shortcode: %q not found next to %s" $src $.Page.File.Path -}}
+{{- end -}}
